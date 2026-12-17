@@ -1,25 +1,18 @@
 import sys
+from itertools import accumulate
+from operator import mul
 
-input = lambda: sys.stdin.readline().strip()
+reader = sys.stdin.buffer.read().split()
+it = iter(reader)
 
-n, q = map(int, input().split())
-a = list(map(int, input().split()))
+n, q = int(next(it)), int(next(it))
+a = sorted((int(next(it)) for _ in range(n)), reverse=True)
 
 diff = [0] * (n+1)
 for _ in range(q):
-    l, r = map(int, input().split())
-    diff[l-1] += 1
+    l, r = int(next(it))-1, int(next(it))
+    diff[l] += 1    
     diff[r] -= 1
 
-cur = 0
-freq = [0] * (n+1)
-for i in range(n):
-    cur += diff[i]
-    freq[i] = cur
-
-a.sort(reverse=True)
-freq.sort(reverse=True)
-res = 0
-for i in range(n):
-    res += a[i]*freq[i]
-print(res)
+freq = sorted(accumulate(diff[:n]), reverse=True)
+print(sum(map(mul, a, freq)))
