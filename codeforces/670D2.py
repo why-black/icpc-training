@@ -15,7 +15,7 @@ def check(x):
             return False
     return True
 
-l, r = 0, 2*10^9
+l, r = 0, 2 * 10**9 
 while l<=r:
     mid = (l+r)//2
     if (check(mid)):
